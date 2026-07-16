@@ -67,7 +67,7 @@
   .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate)}
 
   /* load animation sequence */
-  .anim{opacity:0;transform:translateY(26px)}
+  body.js .anim{opacity:0;transform:translateY(26px)}
   body.loaded .anim{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
   body.loaded .d1{transition-delay:.05s}
   body.loaded .d2{transition-delay:.22s}
@@ -75,7 +75,8 @@
   body.loaded .d4{transition-delay:.4s}
 
   /* scroll reveal */
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  body.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  body.js .reveal.in{opacity:1;transform:none}
   .reveal.in{opacity:1;transform:none}
 
   @media (prefers-reduced-motion: reduce){
@@ -263,10 +264,18 @@ function setLang(lang){
   typeTagline(d["tagline"]);
 }
 
-window.addEventListener('load', ()=>{
+document.body.classList.add('js');
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
   document.body.classList.add('loaded');
   setTimeout(()=>typeTagline(i18n[currentLang]["tagline"]), 700);
-});
+}));
+// страховка: если что-то пойдёт не так, показать всё через 2.5 сек
+setTimeout(()=>{
+  document.body.classList.add('loaded');
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  const t=document.getElementById('typed');
+  if(t && !t.textContent) t.textContent = i18n[currentLang]["tagline"];
+}, 2500);
 
 const io = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
