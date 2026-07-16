@@ -44,6 +44,11 @@
   .hero-photo img{position:relative;z-index:1;display:block;width:min(72vw,380px);height:auto;border-radius:18px;filter:grayscale(1) contrast(1.05);transition:filter .35s ease}
   .hero-photo:hover img{filter:grayscale(0) contrast(1)}
   .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate)}
+  @media(max-width:879px){
+    .hero{min-height:auto;display:block;padding:92px 0 40px}
+    .hero-grid{gap:36px}
+    .scroll-hint{position:static;transform:none;display:block;text-align:center;margin-top:40px}
+  }
 
   /* load animation: only when JS is active */
   body.js .anim{opacity:0;transform:translateY(26px)}
