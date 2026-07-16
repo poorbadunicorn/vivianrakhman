@@ -25,7 +25,6 @@
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
   .narrow{max-width:760px;margin:0 auto;padding:0 28px}
 
-  /* language toggle */
   .lang{position:fixed;top:20px;right:22px;z-index:20;display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
   .lang button{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;border:none;background:transparent;color:var(--ink);padding:6px 13px;cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
@@ -34,50 +33,29 @@
   .hero{min-height:100svh;display:flex;align-items:center;position:relative}
   .hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;width:100%}
   @media(min-width:880px){.hero-grid{grid-template-columns:1.15fr .85fr}}
-
   h1{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;font-stretch:95%}
   h1 .l1,h1 .l2{display:block;font-size:clamp(52px,9.5vw,118px);white-space:nowrap}
-  h1 .l2{
-    color:transparent;
-    -webkit-text-stroke:2.5px var(--ink);
-    text-stroke:2.5px var(--ink);
-  }
-  .tagline{
-    font-family:'IBM Plex Mono',monospace;font-weight:600;text-transform:uppercase;
-    font-size:clamp(13px,1.8vw,17px);letter-spacing:.06em;margin-top:34px;color:var(--ink);
-  }
+  h1 .l2{color:transparent;-webkit-text-stroke:2.5px var(--ink);text-stroke:2.5px var(--ink)}
+  .tagline{font-family:'IBM Plex Mono',monospace;font-weight:600;text-transform:uppercase;font-size:clamp(13px,1.8vw,17px);letter-spacing:.06em;margin-top:34px;color:var(--ink)}
   .tagline .cursor{display:inline-block;width:.6em;border-bottom:3px solid var(--accent);animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-
   .hero-photo{position:relative;justify-self:center}
-  .hero-photo::before{
-    content:"";position:absolute;inset:0;
-    transform:translate(16px,16px);
-    background:var(--accent);border-radius:18px;z-index:0;
-  }
-  .hero-photo img{
-    position:relative;z-index:1;display:block;
-    width:min(72vw,380px);height:auto;   /* height:auto — пропорции не искажаются */
-    border-radius:18px;
-    filter:grayscale(1) contrast(1.05);
-    transition:filter .35s ease;
-  }
+  .hero-photo::before{content:"";position:absolute;inset:0;transform:translate(16px,16px);background:var(--accent);border-radius:18px;z-index:0}
+  .hero-photo img{position:relative;z-index:1;display:block;width:min(72vw,380px);height:auto;border-radius:18px;filter:grayscale(1) contrast(1.05);transition:filter .35s ease}
   .hero-photo:hover img{filter:grayscale(0) contrast(1)}
-
   .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate)}
 
-  /* load animation sequence */
+  /* load animation: only when JS is active */
   body.js .anim{opacity:0;transform:translateY(26px)}
-  body.loaded .anim{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-  body.loaded .d1{transition-delay:.05s}
-  body.loaded .d2{transition-delay:.22s}
-  body.loaded .d3{transition-delay:.55s}
-  body.loaded .d4{transition-delay:.4s}
+  body.js.loaded .anim{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  body.js.loaded .d1{transition-delay:.05s}
+  body.js.loaded .d2{transition-delay:.22s}
+  body.js.loaded .d3{transition-delay:.55s}
+  body.js.loaded .d4{transition-delay:.4s}
 
-  /* scroll reveal */
-  body.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  /* scroll reveal: only when JS is active */
+  body.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
   body.js .reveal.in{opacity:1;transform:none}
-  .reveal.in{opacity:1;transform:none}
 
   @media (prefers-reduced-motion: reduce){
     .anim,.reveal{opacity:1!important;transform:none!important;transition:none!important}
@@ -96,15 +74,38 @@
   .connect .val{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--slate)}
   .connect a:hover .val{color:var(--paper)}
 
+  /* experience rows: fixed label column -> text starts on one line */
   .rows{display:flex;flex-direction:column}
-  .row{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;padding:16px 6px;border-bottom:1px solid var(--line)}
-  .row .kind{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;white-space:nowrap}
+  .row{display:grid;grid-template-columns:168px 1fr 40px;gap:16px;align-items:baseline;padding:16px 6px;border-bottom:1px solid var(--line)}
+  .row .kind{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
   .row .txt{font-size:16px}
-  .row .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--slate)}
+  .row .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--slate);text-align:right}
+  @media(max-width:640px){
+    .row{grid-template-columns:1fr 40px}
+    .row .kind{grid-column:1/-1;margin-bottom:-6px}
+  }
 
   .job-title{font-family:'Archivo',sans-serif;font-weight:800;font-size:21px;margin-bottom:2px}
   .job-sub{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--slate);margin-bottom:22px}
 
+  /* ============ STACK ACCORDION ============ */
+  .acc{border-top:1px solid var(--line)}
+  .acc-item{border-bottom:1px solid var(--line)}
+  .acc-btn{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    background:transparent;border:none;cursor:pointer;padding:18px 6px;text-align:left;
+  }
+  .acc-btn .acc-title{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.02em;color:var(--ink)}
+  .acc-btn .acc-count{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--slate);margin-left:auto}
+  .acc-btn .acc-icon{
+    font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:var(--accent);
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--ink);border-radius:50%;flex:none;transition:transform .25s ease,background .2s,color .2s;
+  }
+  .acc-btn:hover .acc-icon{background:var(--ink);color:var(--paper)}
+  .acc-item.open .acc-icon{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .acc-panel{overflow:hidden;max-height:0;transition:max-height .35s ease}
+  .acc-panel-inner{padding:2px 6px 20px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{font-family:'IBM Plex Mono',monospace;font-size:13.5px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;padding:5px 12px}
 
@@ -141,8 +142,8 @@
     <div class="connect">
       <a href="https://t.me/poorbadunicorn" target="_blank" rel="noopener"><span class="label">Telegram</span><span class="val">@poorbadunicorn</span></a>
       <a href="mailto:vivian.rahman@icloud.com"><span class="label">Email</span><span class="val">vivian.rahman@icloud.com</span></a>
-      <a href="https://www.linkedin.com/in/vivian-rakhman-27728641b" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="val" data-i="li-val">in/vivian-rakhman</span></a>
-      <a href="CV.pdf"><span class="label" data-i="cv-label">Резюме</span><span class="val">PDF</span></a>
+      <a href="https://www.linkedin.com/in/vivian-rakhman-27728641b" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="val">in/vivian-rakhman</span></a>
+      <a href="CV-ru.pdf" id="cv-link" target="_blank" rel="noopener"><span class="label" data-i="cv-label">Резюме</span><span class="val">PDF</span></a>
     </div>
   </div>
 </section>
@@ -164,11 +165,39 @@
 <section>
   <div class="narrow reveal">
     <div class="sec-head"><span class="sec-num">03</span><h2 data-i="s3">Стек</h2></div>
-    <div class="chips">
-      <span class="chip">SQL</span><span class="chip">Greenplum</span><span class="chip">ClickHouse</span><span class="chip">Trino</span>
-      <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">matplotlib</span><span class="chip">seaborn</span>
-      <span class="chip" data-i="chip-ab">A/B-тесты</span><span class="chip" data-i="chip-stat">матстатистика</span>
-      <span class="chip">Apache Superset</span><span class="chip">Tableau</span><span class="chip">Excel</span><span class="chip">Git</span><span class="chip">Jira</span>
+    <div class="acc">
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+          <span class="acc-title">SQL</span><span class="acc-count">4</span><span class="acc-icon">+</span>
+        </button>
+        <div class="acc-panel"><div class="acc-panel-inner chips">
+          <span class="chip">Greenplum</span><span class="chip">ClickHouse</span><span class="chip">Trino</span><span class="chip">Zeppelin</span>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+          <span class="acc-title">Python</span><span class="acc-count">5</span><span class="acc-icon">+</span>
+        </button>
+        <div class="acc-panel"><div class="acc-panel-inner chips">
+          <span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">matplotlib</span><span class="chip">seaborn</span>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+          <span class="acc-title" data-i="acc3">Эксперименты</span><span class="acc-count">3</span><span class="acc-icon">+</span>
+        </button>
+        <div class="acc-panel"><div class="acc-panel-inner chips">
+          <span class="chip" data-i="chip-ab">A/B-тесты</span><span class="chip" data-i="chip-stat">матстатистика</span><span class="chip" data-i="chip-hyp">проверка гипотез</span>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+          <span class="acc-title" data-i="acc4">BI и инструменты</span><span class="acc-count">6</span><span class="acc-icon">+</span>
+        </button>
+        <div class="acc-panel"><div class="acc-panel-inner chips">
+          <span class="chip">Apache Superset</span><span class="chip">Tableau</span><span class="chip">Excel</span><span class="chip">Git</span><span class="chip">Jira</span><span class="chip">Confluence</span>
+        </div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -179,9 +208,10 @@
     <p class="job-title" data-i="edu-school">МГУ имени М. В. Ломоносова</p>
     <p class="job-sub"><span data-i="edu-fac">Физический факультет, кафедра математики</span> · 2021 — 2027</p>
     <div class="rows">
-      <div class="row"><span class="kind" data-i="ek1">курс</span><span class="txt">SQL — karpov.courses</span><span class="num">01</span></div>
-      <div class="row"><span class="kind" data-i="ek2">курс</span><span class="txt" data-i="ec2">Экономика инноваций: как запустить технологический бизнес — эконом. факультет МГУ</span><span class="num">02</span></div>
-      <div class="row"><span class="kind" data-i="ek3">курс</span><span class="txt" data-i="ec3">Цифровая экономика: e-business и e-commerce — эконом. факультет МГУ</span><span class="num">03</span></div>
+      <div class="row"><span class="kind" data-i="ek0">курс</span><span class="txt" data-i="ec0">Введение в глубокое обучение — Институт теоретической и математической физики</span><span class="num">01</span></div>
+      <div class="row"><span class="kind" data-i="ek1">курс</span><span class="txt">SQL — karpov.courses</span><span class="num">02</span></div>
+      <div class="row"><span class="kind" data-i="ek2">курс</span><span class="txt" data-i="ec2">Экономика инноваций: как запустить технологический бизнес — эконом. факультет МГУ</span><span class="num">03</span></div>
+      <div class="row"><span class="kind" data-i="ek3">курс</span><span class="txt" data-i="ec3">Цифровая экономика: e-business и e-commerce — эконом. факультет МГУ</span><span class="num">04</span></div>
     </div>
   </div>
 </section>
@@ -198,38 +228,44 @@ const i18n = {
   ru: {
     "h1-first":"Вивиан","h1-last":"Рахман",
     "tagline":"продуктовый аналитик, вайб-кодер, физик, преподаватель",
-    "s1":"Связаться","li-val":"in/vivian-rakhman","cv-label":"Резюме",
+    "s1":"Связаться","cv-label":"Резюме",
     "s2":"Опыт","job-title":"Продуктовый аналитик — Т-Банк","job-team":"Накопительные продукты и инвестиции",
     "k1":"эксперименты","k2":"метрики","k3":"запуск","k4":"отчётность",
     "r1":"Полный цикл A/B-тестирования; целевая метрика — утилизация клиентов. Статистически значимый прирост по итогам тестов.",
     "r2":"Оценка влияния экспериментов на продуктовые метрики; запуски через A/B-платформу.",
     "r3":"Сборка экранов для A/B-тестов через внутреннюю платформу — по готовому дизайну, в связке с разработчиками и системными аналитиками.",
     "r4":"Автоматизация продуктовой отчётности; дашборды в Superset — основной источник данных для нескольких команд.",
-    "s3":"Стек","chip-ab":"A/B-тесты","chip-stat":"матстатистика",
+    "s3":"Стек","acc3":"Эксперименты","acc4":"BI и инструменты",
+    "chip-ab":"A/B-тесты","chip-stat":"матстатистика","chip-hyp":"проверка гипотез",
     "s4":"Образование","edu-school":"МГУ имени М. В. Ломоносова","edu-fac":"Физический факультет, кафедра математики",
-    "ek1":"курс","ek2":"курс","ek3":"курс",
+    "ek0":"курс","ek1":"курс","ek2":"курс","ek3":"курс",
+    "ec0":"Введение в глубокое обучение — Институт теоретической и математической физики",
     "ec2":"Экономика инноваций: как запустить технологический бизнес — эконом. факультет МГУ",
     "ec3":"Цифровая экономика: e-business и e-commerce — эконом. факультет МГУ",
     "f-left":"© Вивиан Рахман · 2026","f-right":"Москва",
-    "title":"Вивиан Рахман — продуктовый аналитик"
+    "title":"Вивиан Рахман — продуктовый аналитик",
+    "cv":"CV-ru.pdf"
   },
   en: {
     "h1-first":"Vivian","h1-last":"Rakhman",
     "tagline":"product analyst, vibe-coder, physicist, teacher",
-    "s1":"Connect","li-val":"in/vivian-rakhman","cv-label":"CV",
-    "s2":"Experience","job-title":"Product Analyst — T-Bank (formerly Tinkoff)","job-team":"Savings & Investments",
+    "s1":"Connect","cv-label":"CV",
+    "s2":"Experience","job-title":"Product Analyst — T-Bank (ex-Tinkoff Bank)","job-team":"Savings & Investments",
     "k1":"experiments","k2":"metrics","k3":"launches","k4":"reporting",
     "r1":"End-to-end A/B testing; primary metric — customer utilization. Statistically significant uplift across experiments.",
     "r2":"Measuring experiment impact on product metrics; launches via the internal A/B platform.",
     "r3":"Assembling feature screens for A/B tests via an internal platform — based on design specs, with developers and systems analysts.",
     "r4":"Automated product reporting; Superset dashboards serve as the primary data source for multiple teams.",
-    "s3":"Stack","chip-ab":"A/B testing","chip-stat":"math statistics",
+    "s3":"Stack","acc3":"Experimentation","acc4":"BI & tools",
+    "chip-ab":"A/B testing","chip-stat":"math statistics","chip-hyp":"hypothesis testing",
     "s4":"Education","edu-school":"Lomonosov Moscow State University","edu-fac":"Faculty of Physics, Department of Mathematics",
-    "ek1":"course","ek2":"course","ek3":"course",
+    "ek0":"course","ek1":"course","ek2":"course","ek3":"course",
+    "ec0":"Introduction to Deep Learning — Institute of Theoretical and Mathematical Physics",
     "ec2":"Innovation Economics: Launching a Technology Business — Faculty of Economics, MSU",
     "ec3":"Digital Economy: E-Business and E-Commerce — Faculty of Economics, MSU",
     "f-left":"© Vivian Rakhman · 2026","f-right":"Moscow",
-    "title":"Vivian Rakhman — Product Analyst"
+    "title":"Vivian Rakhman — Product Analyst",
+    "cv":"CV.pdf"
   }
 };
 
@@ -239,9 +275,7 @@ let typeTimer = null;
 function typeTagline(text){
   const el = document.getElementById('typed');
   if(typeTimer) clearInterval(typeTimer);
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    el.textContent = text; return;
-  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = text; return; }
   el.textContent = '';
   let i = 0;
   typeTimer = setInterval(()=>{
@@ -259,28 +293,49 @@ function setLang(lang){
   });
   document.documentElement.lang = lang;
   document.title = d["title"];
+  document.getElementById('cv-link').setAttribute('href', d["cv"]);
   document.getElementById('btn-ru').setAttribute('aria-pressed', lang==='ru');
   document.getElementById('btn-en').setAttribute('aria-pressed', lang==='en');
   typeTagline(d["tagline"]);
 }
 
+function toggleAcc(btn){
+  const item = btn.closest('.acc-item');
+  const panel = item.querySelector('.acc-panel');
+  const isOpen = item.classList.contains('open');
+  if(isOpen){
+    panel.style.maxHeight = '0';
+    item.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+  } else {
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+    item.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+  }
+}
+
+/* запуск анимаций: не ждём загрузки шрифтов */
 document.body.classList.add('js');
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
   document.body.classList.add('loaded');
   setTimeout(()=>typeTagline(i18n[currentLang]["tagline"]), 700);
 }));
-// страховка: если что-то пойдёт не так, показать всё через 2.5 сек
+/* страховка для хиро: если через 2.5 с он не показался — показать (секции не трогаем, они всплывают по скроллу) */
 setTimeout(()=>{
-  document.body.classList.add('loaded');
-  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  if(!document.body.classList.contains('loaded')) document.body.classList.add('loaded');
   const t=document.getElementById('typed');
   if(t && !t.textContent) t.textContent = i18n[currentLang]["tagline"];
 }, 2500);
 
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* всплывание секций по скроллу */
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
 </script>
 </body>
 </html>
